@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="slides-format" content="viewport"/>
+<title>Islamic Civilization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-bg: #080e1c;
+  --color-bg-deep: #04080f;
+  --color-surface: #0f1828;
+  --color-text: #f2e8d4;
+  --color-text-secondary: #d4bc90;
+  --color-text-muted: #9a856a;
+  --color-accent-1: #c9a050;
+  --color-accent-2: #2cbfae;
+  --color-accent-3: #e8d08a;
+  --color-glass-bg: rgba(255,255,255,0.05);
+  --color-glass-border: rgba(201,160,80,0.18);
+  --color-vignette: rgba(0,0,0,0.55);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+</style>
+<style>
+  :root{--color-bg:#080e1c;--color-text:#f2e8d4;--glow-color-rgb:201,160,80;}
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{background:var(--color-bg);margin:0;overflow:hidden;height:100vh;width:100vw;}
+  body{font-family:'DM Sans',sans-serif;color:var(--color-text);}
+
+  /* DECK */
+  .deck{width:100vw;height:100vh;position:relative;}
+  .slide{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--color-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(0.96);transition:opacity 0.65s ease,transform 0.65s ease;pointer-events:none;overflow:hidden;}
+  .slide.active{opacity:1;transform:scale(1);pointer-events:all;}
+  .slide>.content{position:relative;z-index:2;width:100%;max-width:1160px;padding:clamp(1.2rem,3.5vw,3.2rem);}
+
+  /* NAV */
+  .nav-controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:100;background:rgba(8,14,28,0.88);backdrop-filter:blur(12px);padding:10px 22px;border-radius:40px;border:1px solid rgba(201,160,80,0.22);}
+  .nav-btn{width:38px;height:38px;border:none;background:rgba(201,160,80,0.12);color:#c9a050;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s;}
+  .nav-btn:hover{background:rgba(201,160,80,0.25);}
+  .slide-dots{display:flex;gap:7px;}
+  .slide-dots .dot{width:9px;height:9px;border-radius:50%;background:rgba(201,160,80,0.2);cursor:pointer;transition:background .3s,transform .3s;}
+  .slide-dots .dot.active{background:#c9a050;transform:scale(1.35);}
+  .slide-counter{font-size:.8rem;color:#9a856a;min-width:40px;text-align:center;}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(18px);}
+
+  /* GLOWS */
+  .text-glow{text-shadow:0 0 22px rgba(201,160,80,.5),0 0 44px rgba(201,160,80,.22);}
+  .teal-glow{text-shadow:0 0 22px rgba(44,191,174,.5),0 0 44px rgba(44,191,174,.22);}
+  @keyframes glow-pulse{0%,100%{text-shadow:0 0 22px rgba(201,160,80,.5),0 0 44px rgba(201,160,80,.2);}50%{text-shadow:0 0 36px rgba(201,160,80,.9),0 0 70px rgba(201,160,80,.35);}}
+  .glow-pulse{animation:glow-pulse 3s ease-in-out infinite;}
+
+  /* BLOBS */
+  @keyframes float-slow{0%{transform:translate(0,0) scale(1);}25%{transform:translate(55px,-45px) scale(1.1);}50%{transform:translate(-35px,38px) scale(.9);}75%{transform:translate(48px,18px) scale(1.07);}100%{transform:translate(0,0) scale(1);}}
+  @keyframes float-drift{0%{transform:translate(0,0) scale(1) rotate(0deg);}33%{transform:translate(-48px,-55px) scale(1.14) rotate(3deg);}66%{transform:translate(38px,28px) scale(.88) rotate(-2deg);}100%{transform:translate(0,0) scale(1) rotate(0deg);}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  .gradient-mesh{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);}
+  .blob:nth-child(1){animation:float-slow 11s ease-in-out infinite;}
+  .blob:nth-child(2){animation:float-drift 15s ease-in-out infinite;}
+  .blob:nth-child(3){animation:float-slow 19s ease-in-out infinite reverse;}
+
+  /* NOISE + VIGNETTE */
+  .slide::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-size:256px;opacity:.03;mix-blend-mode:overlay;}
+  .slide::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,var(--color-vignette) 100%);}
+
+  /* PARTICLES */
+  .particle-canvas,.particle-canvas-ambient{position:absolute;inset:0;z-index:1;}
+
+  /* MOUSE SPOTLIGHT */
+  .mouse-spotlight{position:fixed;inset:0;z-index:99;pointer-events:none;}
+
+  /* GEOMETRIC PATTERN (SVG arabesque) */
+  .geo-bg{position:absolute;inset:0;z-index:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23c9a050' stroke-width='.6'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40Z' fill='none' stroke='%23c9a050' stroke-width='.4'/%3E%3Ccircle cx='40' cy='40' r='14' fill='none' stroke='%23c9a050' stroke-width='.4'/%3E%3C/svg%3E");}
+
+  /* GOLD LINE */
+  .gold-line{height:2px;background:linear-gradient(90deg,transparent,#c9a050,transparent);margin:14px 0 18px;}
+
+  /* STAT CARDS */
+  .stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;line-height:1;color:#c9a050;}
+  .stat-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9a856a;margin-top:6px;}
+
+  /* TIMELINE */
+  .tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,#c9a050 15%,#c9a050 85%,transparent);transform:translateX(-50%);}
+  .tl-dot{width:14px;height:14px;border-radius:50%;background:#c9a050;box-shadow:0 0 14px rgba(201,160,80,.7);flex-shrink:0;}
+  .tl-card{background:rgba(255,255,255,0.05);border:1px solid rgba(201,160,80,0.18);border-radius:14px;padding:12px 15px;backdrop-filter:blur(6px);}
+
+  /* PERSON CARDS */
+  .person-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;background:rgba(201,160,80,0.12);border:1px solid rgba(201,160,80,0.25);}
+
+  /* PILLAR */
+  .pillar{background:rgba(44,191,174,0.07);border:1px solid rgba(44,191,174,0.22);border-radius:14px;padding:12px 10px;text-align:center;}
+
+  /* BAR FILL */
+  .bar-track{height:10px;background:rgba(255,255,255,0.07);border-radius:999px;overflow:hidden;margin-top:6px;}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a050,#2cbfae);width:0%;transition:width 1s ease;}
+
+  /* SECTION TAG */
+  .section-tag{display:inline-block;background:rgba(201,160,80,0.12);border:1px solid rgba(201,160,80,.28);color:#c9a050;border-radius:999px;padding:5px 14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;}
+
+  /* REDUCED MOTION */
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important;}}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  th,td{padding:9px 12px;border:1px solid rgba(201,160,80,0.15);text-align:left;vertical-align:top;}
+  th{background:rgba(201,160,80,0.1);color:#c9a050;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;}
+  td{color:#d4bc90;}
+  a{color:#2cbfae;text-decoration:none;}
+  a:hover{color:#c9a050;}
+</style>
+</head>
+<body>
+<div class="mouse-spotlight"></div>
+<div class="deck">
+
+<!-- ═══ SLIDE 1: TITLE ═══ -->
+<div class="slide active" data-slide="1">
+  <div class="geo-bg"></div>
+  <div class="gradient-mesh">
+    <div class="blob" style="width:520px;height:520px;top:-120px;right:-80px;background:var(--color-accent-1);opacity:.13;"></div>
+    <div class="blob" style="width:380px;height:380px;bottom:-90px;left:-60px;background:var(--color-accent-2);opacity:.11;"></div>
+    <div class="blob" style="width:260px;height:260px;top:38%;left:12%;background:var(--color-accent-3);opacity:.09;"></div>
+  </div>
+  <canvas class="particle-canvas"></canvas>
+  <div class="content text-center">
+    <div class="reveal text-[120px] mb-2 animate-[float_3.2s_ease-in-out_infinite]" style="line-height:1">☪️</div>
+    <div class="reveal section-tag">World Civilizations · 2026</div>
+    <h1 class="reveal font-display font-black text-[clamp(3rem,7vw,5.2rem)] bg-linear-to-br from-accent-1 via-accent-3 to-accent-1 bg-clip-text text-transparent tracking-tight glow-pulse mt-1">Islamic Civilization</h1>
+    <p class="reveal text-[clamp(.85rem,1.4vw,1.1rem)] text-text-muted tracking-[6px] uppercase mt-2">Origins · Culture · Today · Russia & Islam</p>
+    <div class="reveal mt-7 inline-block bg-glass-bg border border-glass-border rounded-2xl px-7 py-4 backdrop-blur-xl">
+      <div class="text-accent-1 font-semibold text-lg tracking-wide">Rofizoda Shahzoda &nbsp;·&nbsp; Tavakalova Shakhnoz</div>
+      <div class="text-text-muted text-sm tracking-[0.18em] uppercase mt-1">Group IFF25-3</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 2: HISTORY OVERVIEW ═══ -->
+<div class="slide" data-slide="2">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:400px;height:400px;top:-80px;right:-60px;background:var(--color-accent-1);opacity:.08;"></div>
+    <div class="blob" style="width:280px;height:280px;bottom:-60px;left:-40px;background:var(--color-accent-2);opacity:.07;"></div>
+  </div>
+  <div class="content">
+    <div class="reveal section-tag">Part I · Brief History</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.8rem,4vw,2.8rem)] text-accent-1">How Islamic Civilization Began</h2>
+    <div class="gold-line reveal"></div>
+    <!-- 4 big stat blocks + 2 context cards -->
+    <div class="reveal grid grid-cols-4 gap-4 mb-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num">570</div>
+        <div class="stat-label">CE · Muhammad's birth, Mecca</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num">610</div>
+        <div class="stat-label">CE · First revelation, Cave of Hira</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num">622</div>
+        <div class="stat-label">CE · Hijrah · Islamic calendar begins</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num">750–</div>
+        <div class="stat-label">1258 CE · Abbasid Golden Age</div>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 backdrop-blur-xl">
+        <div class="text-accent-2 text-xs uppercase tracking-widest mb-2">Civilizational engine</div>
+        <p class="text-text-secondary text-sm leading-relaxed">The Hijrah to Medina created both a religious community <em>and</em> a political state — the Constitution of Medina is one of history's first written constitutions guaranteeing rights to Muslims, Jews, and pagans alike.</p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 backdrop-blur-xl">
+        <div class="text-accent-1 text-xs uppercase tracking-widest mb-2">From Arabia to 57 nations</div>
+        <p class="text-text-secondary text-sm leading-relaxed">What started in a desert peninsula became a civilization linking China, India, Persia, Africa, and Europe — through law, scholarship, art, trade, and shared faith rather than ethnicity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 3: TIMELINE + PERSONALITIES ═══ -->
+<div class="slide" data-slide="3">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:360px;height:360px;top:-70px;right:-50px;background:var(--color-accent-1);opacity:.08;"></div>
+    <div class="blob" style="width:260px;height:260px;bottom:-50px;left:-30px;background:var(--color-accent-2);opacity:.06;"></div>
+  </div>
+  <div class="content">
+    <div class="reveal section-tag">Key Events & Personalities</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-1">Turning Points & Figures</h2>
+    <div class="gold-line reveal"></div>
+    <div class="reveal grid grid-cols-2 gap-5">
+      <!-- Timeline column -->
+      <div class="space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="tl-dot mt-1.5"></div>
+          <div class="tl-card flex-1">
+            <span class="text-accent-1 font-bold text-sm">610–632 CE</span>
+            <p class="text-text-muted text-xs mt-1">Prophetic era — revelation, Hijrah, Constitution of Medina, unification of Arabia</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="tl-dot mt-1.5"></div>
+          <div class="tl-card flex-1">
+            <span class="text-accent-1 font-bold text-sm">632–661 CE</span>
+            <p class="text-text-muted text-xs mt-1">Rashidun Caliphate — Quran codified, expansion to Persia, Egypt, the Levant</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="tl-dot mt-1.5"></div>
+          <div class="tl-card flex-1">
+            <span class="text-accent-1 font-bold text-sm">750–1258 CE</span>
+            <p class="text-text-muted text-xs mt-1">Abbasid Golden Age — Baghdad (~1M pop.) · House of Wisdom · algebra, medicine, optics</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="tl-dot mt-1.5" style="background:#2cbfae;box-shadow:0 0 12px rgba(44,191,174,.7);"></div>
+          <div class="tl-card flex-1">
+            <span class="text-accent-2 font-bold text-sm">1258 CE</span>
+            <p class="text-text-muted text-xs mt-1">Mongols destroy Baghdad · Mamluks halt Mongol advance at Ain Jalut (1260)</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="tl-dot mt-1.5"></div>
+          <div class="tl-card flex-1">
+            <span class="text-accent-1 font-bold text-sm">1299–1922 CE</span>
+            <p class="text-text-muted text-xs mt-1">Ottoman Empire — 3 continents, Suleiman the Magnificent, Blue Mosque, Topkapi Palace</p>
+          </div>
+        </div>
+      </div>
+      <!-- Personalities column -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">🕌</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Muhammad</div><div class="text-text-muted text-xs mt-1">Prophet, statesman · founded Islamic state</div></div>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">⚖️</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Umar ibn al-Khattab</div><div class="text-text-muted text-xs mt-1">2nd caliph · justice & expansion</div></div>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">🩺</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Ibn Sina</div><div class="text-text-muted text-xs mt-1">Canon of Medicine — standard until 17th c.</div></div>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">📐</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Al-Khwarizmi</div><div class="text-text-muted text-xs mt-1">Father of algebra · "algorithm" = his name</div></div>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">👑</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Suleiman the Magnificent</div><div class="text-text-muted text-xs mt-1">Vienna→Baghdad · law & architecture</div></div>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-3 backdrop-blur-xl flex gap-3 items-start hover:-translate-y-1 transition">
+          <div class="person-icon">📚</div>
+          <div><div class="text-accent-1 font-semibold text-sm">Aisha bint Abu Bakr</div><div class="text-text-muted text-xs mt-1">2,000+ hadiths · first female political figure</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 4: CULTURAL SPECIFICS ═══ -->
+<div class="slide" data-slide="4">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:420px;height:420px;top:-90px;right:-70px;background:var(--color-accent-2);opacity:.09;"></div>
+    <div class="blob" style="width:300px;height:300px;bottom:-60px;left:-40px;background:var(--color-accent-1);opacity:.08;"></div>
+  </div>
+  <div class="content">
+    <div class="reveal section-tag">Part II · Culture & Worldview</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-2">Islamic Worldview & Cultural Logic</h2>
+    <div class="gold-line reveal" style="background:linear-gradient(90deg,transparent,#2cbfae,transparent);"></div>
+    <!-- 5 pillars row -->
+    <div class="reveal grid grid-cols-5 gap-3 mb-4">
+      <div class="pillar">
+        <div class="text-2xl mb-1">☝️</div>
+        <div class="text-accent-2 font-bold text-sm">Shahada</div>
+        <div class="text-text-muted text-xs mt-1">Declaration of faith</div>
+      </div>
+      <div class="pillar">
+        <div class="text-2xl mb-1">🕐</div>
+        <div class="text-accent-2 font-bold text-sm">Salah</div>
+        <div class="text-text-muted text-xs mt-1">5 daily prayers</div>
+      </div>
+      <div class="pillar">
+        <div class="text-2xl mb-1">💰</div>
+        <div class="text-accent-2 font-bold text-sm">Zakat</div>
+        <div class="text-text-muted text-xs mt-1">Almsgiving · social justice</div>
+      </div>
+      <div class="pillar">
+        <div class="text-2xl mb-1">🌙</div>
+        <div class="text-accent-2 font-bold text-sm">Sawm</div>
+        <div class="text-text-muted text-xs mt-1">Fasting in Ramadan</div>
+      </div>
+      <div class="pillar">
+        <div class="text-2xl mb-1">🕌</div>
+        <div class="text-accent-2 font-bold text-sm">Hajj</div>
+        <div class="text-text-muted text-xs mt-1">Pilgrimage to Mecca</div>
+      </div>
+    </div>
+    <!-- Core values + Hofstede -->
+    <div class="reveal grid grid-cols-3 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl col-span-2">
+        <div class="text-accent-1 text-xs uppercase tracking-widest mb-3">Core Civilizational Values</div>
+        <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-text-secondary">
+          <div>⚡ <span class="text-accent-1 font-semibold">Tawheed</span> — Oneness of God as social equalizer</div>
+          <div>🤝 <span class="text-accent-1 font-semibold">Ukhuwwah</span> — Brotherhood beyond race/tribe</div>
+          <div>⚖️ <span class="text-accent-1 font-semibold">Adl</span> — Justice, even caliphs are accountable</div>
+          <div>📖 <span class="text-accent-1 font-semibold">Ilm</span> — "Seeking knowledge is obligatory"</div>
+          <div class="col-span-2">🌿 <span class="text-accent-1 font-semibold">Wasatiyyah</span> — Balance: spiritual + worldly life</div>
+        </div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-accent-2 text-xs uppercase tracking-widest mb-3">Hofstede · Arab World</div>
+        <div class="space-y-2">
+          <div>
+            <div class="flex justify-between text-xs text-text-muted mb-1"><span>Power Distance</span><span class="text-accent-1 font-bold">80</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-text-muted mb-1"><span>Individualism</span><span class="text-accent-1 font-bold">38</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="38"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-text-muted mb-1"><span>Uncertainty Avoidance</span><span class="text-accent-1 font-bold">68</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="68"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-text-muted mb-1"><span>Masculinity</span><span class="text-accent-1 font-bold">53</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="53"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 5: CULTURAL LEGACY ═══ -->
+<div class="slide" data-slide="5">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:400px;height:400px;top:-80px;right:-60px;background:var(--color-accent-1);opacity:.08;"></div>
+    <div class="blob" style="width:280px;height:280px;bottom:-55px;left:-40px;background:var(--color-accent-3);opacity:.07;"></div>
+  </div>
+  <div class="content">
+    <div class="reveal section-tag">Culture · Art, Science, Philosophy</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-1">Islamic Civilization as a Cultural Power</h2>
+    <div class="gold-line reveal"></div>
+    <div class="reveal grid grid-cols-4 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl text-center hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🏛️</div>
+        <div class="text-accent-1 font-bold text-sm mb-2">Architecture</div>
+        <div class="text-text-muted text-xs leading-relaxed">Alhambra · Blue Mosque · Taj Mahal · Córdoba — geometry, arabesque, calligraphy</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl text-center hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🔬</div>
+        <div class="text-accent-1 font-bold text-sm mb-2">Science</div>
+        <div class="text-text-muted text-xs leading-relaxed">Al-Razi (medicine) · Al-Haytham (optics, camera obscura) · Al-Biruni (Earth radius ±1%)</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl text-center hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">📜</div>
+        <div class="text-accent-1 font-bold text-sm mb-2">Philosophy</div>
+        <div class="text-text-muted text-xs leading-relaxed">Ibn Rushd revived Aristotle for Europe · Al-Farabi bridged Greek & Islamic thought</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl text-center hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🌍</div>
+        <div class="text-accent-1 font-bold text-sm mb-2">Trade & Transmission</div>
+        <div class="text-text-muted text-xs leading-relaxed">Silk Road networks carried decimal numerals, algebra, and spices from China to Europe</div>
+      </div>
+    </div>
+    <div class="reveal mt-4 grid grid-cols-3 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl flex gap-4 items-center col-span-2">
+        <div class="text-accent-1 stat-num text-glow" style="font-size:3rem;" data-count="200" data-suffix="+">0+</div>
+        <p class="text-text-muted text-sm">Arabic &amp; Turkic-Tatar loanwords that entered European languages via Islamic trade and scholarship — including <em>algebra, algorithm, sugar, cotton, sofa, magazine.</em></p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl flex flex-col justify-center">
+        <div class="text-accent-2 text-xs uppercase tracking-widest mb-2">4 Great Learning Centers</div>
+        <div class="space-y-1 text-sm text-text-secondary">
+          <div>🌟 Baghdad &nbsp;&nbsp; 🌟 Córdoba</div>
+          <div>🌟 Cairo &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🌟 Samarkand</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 6: ISLAMIC WORLD TODAY ═══ -->
+<div class="slide" data-slide="6">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:440px;height:440px;top:-100px;right:-70px;background:var(--color-accent-2);opacity:.1;"></div>
+    <div class="blob" style="width:300px;height:300px;bottom:-60px;left:-40px;background:var(--color-accent-1);opacity:.08;"></div>
+  </div>
+  <canvas class="particle-canvas-ambient"></canvas>
+  <div class="content">
+    <div class="reveal section-tag">Part III · Islamic World Today</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-2">Geography · Economy · Politics · IR</h2>
+    <div class="gold-line reveal" style="background:linear-gradient(90deg,transparent,#2cbfae,transparent);"></div>
+    <div class="reveal grid grid-cols-4 gap-4 mb-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num teal-glow" data-count="57">0</div>
+        <div class="stat-label">OIC member states</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num teal-glow" style="color:#2cbfae">2B+</div>
+        <div class="stat-label">Muslims worldwide · 25% of humanity</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num teal-glow" style="color:#2cbfae">$4.93T</div>
+        <div class="stat-label">Islamic finance assets</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num teal-glow" style="color:#2cbfae">$2.43T</div>
+        <div class="stat-label">Halal economy</div>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-3 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">🗺️</div>
+        <div class="text-accent-2 font-bold text-sm mb-2">Geography</div>
+        <p class="text-text-muted text-xs leading-relaxed">Morocco → Indonesia · MENA, Sub-Saharan Africa, Central Asia, South & Southeast Asia · Top populations: Indonesia 230M, Pakistan 220M, Bangladesh 170M</p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">🏛️</div>
+        <div class="text-accent-2 font-bold text-sm mb-2">Institutions & Politics</div>
+        <p class="text-text-muted text-xs leading-relaxed">OIC · Arab League · GCC · Saudi Vision 2030 · Diverse regimes: monarchies, republics, democracies · Multipolar strategic autonomy in IR</p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">🌐</div>
+        <div class="text-accent-2 font-bold text-sm mb-2">International Relations</div>
+        <p class="text-text-muted text-xs leading-relaxed">Many OIC states avoid full alignment with either the West or Russia/China — positioning as an independent civilizational actor in a multipolar world</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 7: RUSSIA–ISLAM HISTORY ═══ -->
+<div class="slide" data-slide="7">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:420px;height:420px;top:-90px;right:-65px;background:var(--color-accent-1);opacity:.09;"></div>
+    <div class="blob" style="width:290px;height:290px;bottom:-55px;left:-40px;background:var(--color-accent-2);opacity:.07;"></div>
+  </div>
+  <div class="content">
+    <div class="reveal section-tag">Part IV · Russia & Islam</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-1">Russia's Historical Role & Cultural Exchange</h2>
+    <div class="gold-line reveal"></div>
+    <div class="reveal grid grid-cols-3 gap-4">
+      <!-- Historical timeline mini -->
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 backdrop-blur-xl col-span-1 space-y-3">
+        <div class="text-accent-1 text-xs uppercase tracking-widest mb-1">Key dates</div>
+        <div class="flex gap-3 items-start">
+          <div class="tl-dot mt-1"></div>
+          <div><span class="text-accent-1 font-bold text-sm">1552</span><p class="text-text-muted text-xs">Conquest of Kazan — millions of Muslims enter Russian Empire</p></div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <div class="tl-dot mt-1"></div>
+          <div><span class="text-accent-1 font-bold text-sm">1788</span><p class="text-text-muted text-xs">Catherine the Great — Orenburg Spiritual Assembly: controlled tolerance model</p></div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <div class="tl-dot mt-1" style="background:#2cbfae;box-shadow:0 0 10px rgba(44,191,174,.7);"></div>
+          <div><span class="text-accent-2 font-bold text-sm">20th c.</span><p class="text-text-muted text-xs">USSR supports anti-colonial movements in Muslim-majority states (Egypt, Algeria, Indonesia)</p></div>
+        </div>
+      </div>
+      <!-- Exchange grid -->
+      <div class="col-span-2 grid grid-cols-2 gap-3">
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+          <div class="text-accent-2 text-xs uppercase tracking-widest mb-2">Islamic → Russia</div>
+          <ul class="text-text-muted text-xs space-y-1.5">
+            <li>🗣️ 200+ Arabic/Tatar loanwords in Russian</li>
+            <li>🏗️ Islamic architectural motifs in Kazan & Russian decorative arts</li>
+            <li>🥘 Tatar pilaf, spices, Volga–Caspian trade culture</li>
+          </ul>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+          <div class="text-accent-1 text-xs uppercase tracking-widest mb-2">Russia → Islamic regions</div>
+          <ul class="text-text-muted text-xs space-y-1.5">
+            <li>🏫 Schools, railways, modern infrastructure in Central Asia</li>
+            <li>📚 Jadid reformers adapted Russian education to Islamic contexts</li>
+            <li>🤝 Soviet anti-colonial solidarity created lasting bonds</li>
+          </ul>
+        </div>
+        <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl col-span-2">
+          <div class="text-accent-1 text-xs uppercase tracking-widest mb-2">Danilevsky's concept applied</div>
+          <p class="text-text-muted text-xs leading-relaxed">Russia–Islam was neither pure <em>transplantation</em> (colonization) nor <em>grafting</em> (forced Europeanization). Over centuries, a genuine <span class="text-accent-1 font-semibold">«fertilization»</span> occurred — Tatar, Bashkir, Chechen, and Central Asian cultures enriched Russian civilization while Russian administration and education transformed Muslim communities. Kazan embodies this synthesis: the Kremlin and the Qul Sharif Mosque coexist on the same grounds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 8: RUSSIA–ISLAM TODAY ═══ -->
+<div class="slide" data-slide="8">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:460px;height:460px;top:-100px;right:-80px;background:var(--color-accent-1);opacity:.1;"></div>
+    <div class="blob" style="width:320px;height:320px;bottom:-65px;left:-45px;background:var(--color-accent-2);opacity:.09;"></div>
+    <div class="blob" style="width:200px;height:200px;top:40%;left:8%;background:var(--color-accent-3);opacity:.07;"></div>
+  </div>
+  <canvas class="particle-canvas-ambient"></canvas>
+  <div class="content">
+    <div class="reveal section-tag">Russia–Islam Today · Theory</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-1">Current Relations & Civilizational Interpretation</h2>
+    <div class="gold-line reveal"></div>
+    <div class="reveal grid grid-cols-3 gap-4 mb-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num text-glow" data-count="163" data-prefix="$" data-suffix="B">$0B</div>
+        <div class="stat-label">Russia–OIC trade (2024, ↑44%)</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num text-glow" data-count="20" data-suffix="M+">0M+</div>
+        <div class="stat-label">Muslims in Russia</div>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 text-center backdrop-blur-xl hover:-translate-y-1 transition">
+        <div class="stat-num text-glow">2005</div>
+        <div class="stat-label">Russia becomes OIC observer</div>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-3 gap-4">
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">🤝</div>
+        <div class="text-accent-1 font-bold text-sm mb-1">Russia as Bridge</div>
+        <p class="text-text-muted text-xs leading-relaxed">Kazan Forum: annual platform for trade, Islamic finance, halal industry, and cultural diplomacy. Russia positions itself as a bridge civilization — not a rival of Islam.</p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">📜</div>
+        <div class="text-accent-1 font-bold text-sm mb-1">Danilevsky + Toynbee</div>
+        <p class="text-text-muted text-xs leading-relaxed">Danilevsky called the Arabian type "extinct" — modern reality contradicts this. Toynbee's Challenge-and-Response: Islamic civilization responds with Vision 2030, Islamic finance, multipolar diplomacy.</p>
+      </div>
+      <div class="bg-glass-bg border border-glass-border rounded-2xl p-4 backdrop-blur-xl">
+        <div class="text-2xl mb-2">⚡</div>
+        <div class="text-accent-1 font-bold text-sm mb-1">Huntington debate</div>
+        <p class="text-text-muted text-xs leading-relaxed">Huntington predicted a West–Islam clash. Russia, on the civilizational fault line, strategically avoids this framing — leveraging Muslim identity internally and OIC observer status externally.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 9: RESOURCES ═══ -->
+<div class="slide" data-slide="9">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:500px;height:500px;top:-110px;right:-90px;background:var(--color-accent-1);opacity:.13;"></div>
+    <div class="blob" style="width:360px;height:360px;bottom:-80px;left:-55px;background:var(--color-accent-2);opacity:.11;"></div>
+    <div class="blob" style="width:240px;height:240px;top:42%;left:10%;background:var(--color-accent-3);opacity:.09;"></div>
+  </div>
+  <canvas class="particle-canvas"></canvas>
+  <div class="content">
+    <div class="reveal section-tag">Sources</div>
+    <h2 class="reveal font-display font-bold text-[clamp(1.7rem,3.5vw,2.5rem)] text-accent-1">Resource List</h2>
+    <div class="gold-line reveal"></div>
+    <div class="reveal overflow-hidden rounded-2xl border border-glass-border">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:54%">Resource &amp; Link</th>
+            <th>Why used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>History of Islam: how and when did Islam begin? </strong> Geopolitika.ru (https://geopolitika.ru/)</td>
+            <td>Historical overview and modern world sections</td>
+          </tr>
+          <tr>
+            <td><strong>Study of International Relations in Islam: Islamic Paradigm </strong> (https://worldhistoryedu.com/)</td>
+            <td>Cultural specifics and Russia–Islam relationship</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.islamopediaonline.org/a-comprehensive-timeline-of-early-islamic-history/" target="_blank">Islamopedia Online — Early Islamic History Timeline</a></td>
+            <td>Chronology for the Prophetic era and early caliphates</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.researchgate.net/publication/388528723" target="_blank">ResearchGate — Development of Islamic Civilisation</a></td>
+            <td>Golden Age and long-term historical development</td>
+          </tr>
+          <tr>
+            <td><a href="https://internationalbusinesscenter.org/geert-hofstede/hofstede_arab_world.shtml" target="_blank">International Business Center — Hofstede: Arab World</a></td>
+            <td>Hofstede PDI/IDV/UAI/MAS scores for cultural slide</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.dinarstandard.com/insights/sgier-2024-25" target="_blank">DinarStandard — State of the Global Islamic Economy 2024–25</a></td>
+            <td>Islamic finance and halal economy statistics</td>
+          </tr>
+          <tr>
+            <td><a href="https://russia-islworld.ru/en/" target="_blank">Russia–Islamic World Portal (KazanForum)</a></td>
+            <td>Russia–OIC trade figures and current diplomacy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reveal mt-5 flex justify-center">
+      <div class="text-center">
+        <div class="text-accent-1 font-display font-bold text-2xl mb-1">Thank you</div>
+        <div class="text-text-muted text-sm tracking-[.14em] uppercase">Rofizoda Shahzoda · Tavakalova Shakhnoz · IFF25-3</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+  <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+  <div class="slide-dots" id="dots"></div>
+  <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+  <span class="slide-counter" id="counter">1 / 9</span>
+</div>
+
+<script>
+/* ═══ DECK NAV ═══ */
+let current = 1;
+const total = document.querySelectorAll('.slide').length;
+const dotsEl = document.getElementById('dots');
+const counterEl = document.getElementById('counter');
+for(let i=1;i<=total;i++){const d=document.createElement('div');d.className='dot'+(i===1?' active':'');d.onclick=()=>goToSlide(i);dotsEl.appendChild(d);}
+function goToSlide(n){
+  const prev=document.querySelector('.slide.active');
+  const next=document.querySelector(`.slide[data-slide="${n}"]`);
+  if(prev)prev.classList.remove('active');
+  if(next){next.classList.add('active');animateSlide(next);}
+  current=n;updateNav();
+}
+function changeSlide(dir){let n=current+dir;if(n<1)n=total;if(n>total)n=1;goToSlide(n);}
+function updateNav(){document.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('active',i+1===current);});counterEl.textContent=current+' / '+total;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();changeSlide(1);}if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(-1);}});
+let touchX=0;
+document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;});
+document.addEventListener('touchend',e=>{const d=touchX-e.changedTouches[0].clientX;if(Math.abs(d)>50)changeSlide(d>0?1:-1);});
+
+/* ═══ REVEAL + EFFECTS ═══ */
+function animateSlide(slide){
+  slide.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transition='none';el.style.opacity='0';el.style.transform='translateY(18px)';
+    el.offsetHeight;
+    const delay=i*.08;
+    el.style.transition=`opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+    el.style.opacity='1';el.style.transform='translateY(0)';
+  });
+  animateEffects(slide);
+}
+function animateEffects(slide){
+  // counters
+  slide.querySelectorAll('[data-count]:not(.counted)').forEach(el=>{
+    el.classList.add('counted');
+    const target=parseInt(el.dataset.count);
+    const suffix=el.dataset.suffix||'',prefix=el.dataset.prefix||'';
+    let cur=0;const step=target/40;
+    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=prefix+Math.round(cur).toLocaleString()+suffix;},30);
+  });
+  // bar fills
+  slide.querySelectorAll('.bar-fill:not(.fill-init)').forEach((bar,i)=>{
+    bar.classList.add('fill-init');
+    bar.style.width='0%';bar.style.transition=`width 0.7s ease ${i*.1}s`;
+    bar.offsetHeight;bar.style.width=bar.dataset.width+'%';
+  });
+}
+
+/* ═══ PARTICLES ═══ */
+window.initParticles=function(canvas,opts){
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+  const interactive=opts.interactive!==false;
+  const count=opts.count||(interactive?55:18);
+  let mx=-1000,my=-1000;
+  const rgb=getComputedStyle(document.documentElement).getPropertyValue('--glow-color-rgb').trim()||'201,160,80';
+  const[r,g,b]=rgb.split(',').map(Number);
+  const pts=Array.from({length:count},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,size:Math.random()*2.2+.7,alpha:Math.random()*.3+.08}));
+  if(interactive){
+    canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+    canvas.addEventListener('mouseleave',()=>{mx=-1000;my=-1000;});
+  }
+  (function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{
+      if(interactive){const dx=p.x-mx,dy=p.y-my,dist=Math.sqrt(dx*dx+dy*dy);if(dist<110){const f=(110-dist)/110*2;p.vx+=(dx/dist)*f*.1;p.vy+=(dy/dist)*f*.1;}}
+      p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+      if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${r},${g},${b},${p.alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  })();
+};
+document.querySelectorAll('.particle-canvas').forEach(c=>window.initParticles(c,{interactive:true,count:55}));
+document.querySelectorAll('.particle-canvas-ambient').forEach(c=>window.initParticles(c,{interactive:false,count:18}));
+
+/* ═══ MOUSE SPOTLIGHT ═══ */
+document.addEventListener('mousemove',e=>{
+  const s=document.querySelector('.mouse-spotlight');
+  if(s)s.style.background=`radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(201,160,80,0.06), transparent 40%)`;
+});
+
+/* ═══ INIT FIRST SLIDE ═══ */
+try{animateSlide(document.querySelector('.slide.active'));}catch(e){}
+</script>
+</body>
+</html>
